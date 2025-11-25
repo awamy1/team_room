@@ -1,0 +1,42 @@
+.w-60 {
+    max-width: 60% !important;
+}
+.m-auto {
+    margin:auto;
+}
+.nav-pills .nav-link.active, .nav-pills .show>.nav-link {
+    --mdb-nav-pills-link-active-bg: #4f90b6;
+    --mdb-nav-pills-link-active-color: #dc4c64;
+    background-color: var(--mdb-nav-pills-link-active-bg);
+    color: #fffffffc;
+}
+
+.pagination {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 30vh;
+    margin: 0;
+
+}
+
+.pagination a {
+    color: black;
+    float: left;
+    padding: 8px 16px;
+    text-decoration: none;
+    transition: background-color .3s;
+    border: 1px solid #ddd;
+    margin: 0 4px;
+}
+
+.pagination a.active {
+    background-color: #4CAF50;
+    color: white;
+    border: 1px solid #4CAF50;
+}
+
+.pagination a:hover:not(.active) {
+    background-color: #3b71ca;
+}

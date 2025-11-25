@@ -1,0 +1,117 @@
+
+{% load static %}
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-body-tertiary mb-5">
+  <!-- Container wrapper -->
+  <div class="container-fluid">
+    <!-- Toggle button -->
+    <button
+      data-mdb-collapse-init
+      class="navbar-toggler"
+      type="button"
+      data-mdb-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Collapsible wrapper -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <!-- Navbar brand -->
+
+      <a class="navbar-brand mt-2 mt-lg-0" href="#">
+        <img
+          src="{% static 'imgs/django_logo.png' %}"
+          height="40"
+          alt="company_logo"
+          loading="lazy" />
+      </a>
+
+      <!-- Left links -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/">Projects</a>
+        </li>
+      </ul>
+      <!-- Left links -->
+    </div>
+    <!-- Collapsible wrapper -->
+
+    <!-- Right elements -->
+
+    <div class="d-flex align-items-center">
+      <!-- Avatar -->
+      {% if request.user.is_authenticated %}
+      <div class="dropdown">
+
+        <a
+          data-mdb-dropdown-init
+          class="dropdown-toggle d-flex align-items-center gap-2 hidden-arrow"
+          href="#"
+          id="navbarDropdownMenuAvatar"
+          role="button"
+          aria-expanded="false">
+
+          <!-- User Name -->
+          <span class="fw-semibold text-dark" style="font-size: 0.9rem;">
+            {{ request.user.name }}
+          </span>
+
+          <!-- User Image -->
+          <img
+            {% if request.user.image %}
+            src="{{ request.user.image.url }}"
+            {% else %}
+            src="{% static 'imgs/de_profile.png' %}"
+            {% endif %}
+            class="rounded-circle border"
+            alt="User image"
+            height="32"
+            width="32"
+            style="object-fit: cover;"
+            loading="lazy" />
+
+        </a>
+
+        <ul class="dropdown-menu dropdown-menu-end"
+          aria-labelledby="navbarDropdownMenuAvatar">
+          <li>
+            <a class="dropdown-item"
+              href="{% url 'accounts:show_profile_page' %}">My profile</a>
+          </li>
+          <li>
+            <a
+              class="dropdown-item"
+              href="#"
+              data-mdb-ripple-init
+              data-mdb-modal-init
+              data-mdb-target="#logoutModal">Logout</a>
+          </li>
+        </ul>
+
+      </div>
+      {% endif %}
+
+      <!-- Right elements -->
+    </div>
+    <!-- Container wrapper -->
+  </nav>
+  <!-- Navbar -->
+
+  {% if messages %}
+  {% for message in messages %}
+  <div class="
+        alert 
+        {% if message.tags == 'error' %} alert-danger 
+        {% elif message.tags == 'success' %} alert-primary {% endif %}
+    ">
+    {{ message }}
+  </div>
+  {% endfor %}
+  {% endif %}

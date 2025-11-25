@@ -1,0 +1,189 @@
+{% load static %}
+
+<div class="tab-pane fade" id="room-pills-3" role="tabpanel"
+  aria-labelledby="room-tab-3">
+  <div class="card overflow-hidden shadow-2-strong" style="max-height: 500px;"
+    id="chat1">
+    <div class="card-body d-flex flex-column p-0">
+      <!-- Messages Container with Auto Scroll -->
+      <div class="flex-grow-1 p-3" style="overflow-y: auto; max-height: 400px;"
+        id="messages-container">
+        {% for message in messages_text %}
+        {% if message.member == request.user %}
+        <!-- Sent Message -->
+        <div class="d-flex flex-row justify-content-end mb-4">
+          <div class="p-3 me-3 message-bubble sent">
+            <p class="small mb-0 text-black">{{ message.title }}</p>
+          </div>
+          <img
+            src="{{ message.member.image.url }}"
+            alt="avatar"
+            class="avatar-img"
+            style="width: 45px; height: 45px; object-fit: cover; border-radius: 50%;">
+        </div>
+        {% else %}
+        <!-- Received Message -->
+        <div class="d-flex flex-row justify-content-start mb-4">
+          <img
+            src="{{ message.member.image.url }}"
+            alt="avatar"
+            class="avatar-img"
+            style="width: 45px; height: 45px; object-fit: cover; border-radius: 50%;">
+          <div class="p-3 ms-3 message-bubble received">
+            <p class="small mb-0 text-white">{{ message.title }}</p>
+          </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+
+      <!-- Input Area -->
+      <div class="message-input-container">
+        <div class="row g-2 align-items-end">
+          <div class="col-9">
+            <div data-mdb-input-init class="form-outline">
+              <textarea
+                class="form-control"
+                method="post"
+                name="text_input"
+                id="message"
+                rows="2"
+                placeholder=" "></textarea>
+              <label class="form-label" for="message">Type your message</label>
+            </div>
+          </div>
+          <div class="col-3">
+            <button
+              onclick="sendmymessage()"
+              type="button"
+              class="btn btn-info btn-rounded w-100">
+              Send
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let url = `ws://${window.location.host}/ws/socket-server/`;
+  const chatSocket = new WebSocket(url);
+
+  // Auto scroll to bottom function
+  function scrollToBottom() {
+    const container = document.getElementById('messages-container');
+    container.scrollTop = container.scrollHeight;
+  }
+
+  // Scroll to bottom on initial load
+  document.addEventListener('DOMContentLoaded', function() {
+    scrollToBottom();
+  });
+
+  chatSocket.onmessage = function(e) {
+    let data = JSON.parse(e.data);
+    
+    if (data.type === 'chat') {
+      let messagesContainer = document.getElementById('messages-container');
+      let messager = data.user;
+      let user = '{{request.user.username}}';
+      let justifying = 'justify-content-start';
+      let sendercolor = '#fbfbfb';
+      let messageAlignment = '';
+
+      if (messager == user) {
+        justifying = 'justify-content-end';
+        sendercolor = 'rgba(57, 192, 237, 0.2)';
+        messageAlignment = 'me-3';
+      } else {
+        messageAlignment = 'ms-3';
+      }
+
+      const messageHTML = `
+        <div class="d-flex flex-row ${justifying} mb-4">
+          ${messager == user ? '' : `
+            <img
+              src="${data.image}"
+              alt="avatar"
+              class="avatar-img"
+              style="width: 45px; height: 45px; object-fit: cover; border-radius: 50%;"
+            />
+          `}
+          <div
+            class="p-3 ${messageAlignment} message-bubble ${messager == user ? 'sent' : 'received'}"
+            style="background-color: ${sendercolor}; border-radius: 15px;"
+          >
+            <p class="small mb-0">${data.message}</p>
+          </div>
+          ${messager == user ? `
+            <img
+              src="${data.image}"
+              alt="avatar"
+              class="avatar-img"
+              style="width: 45px; height: 45px; object-fit: cover; border-radius: 50%;"
+            />
+          ` : ''}
+        </div>
+      `;
+
+      messagesContainer.insertAdjacentHTML('beforeend', messageHTML);
+      scrollToBottom();
+    }
+  };
+
+  function sendmymessage() {
+    let message_element = document.getElementById("message");
+    let message = message_element.value.trim();
+
+    if (message) {
+      chatSocket.send(JSON.stringify({
+        'message': message,
+        'room': {{room.id}},
+        'user': {{request.user.id}},
+      }));
+      message_element.value = '';
+      message_element.focus();
+    }
+  }
+
+  // Send message on Enter key (with Shift+Enter for new line)
+  document.getElementById('message').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendmymessage();
+    }
+  });
+</script>
+
+<style>
+  .message-bubble {
+    max-width: 70%;
+    word-wrap: break-word;
+    border-radius: 15px;
+  }
+  
+  .message-bubble.sent {
+    background-color: #003e5333 !important;
+    border: 1px solid #003e5333 !important;
+  }
+  
+  .message-bubble.received {
+    background-color: #007965 !important;
+    border: 1px solid #007965 !important;
+  }
+  
+  .message-input-container {
+    background: white;
+    padding: 1rem;
+    border-top: 1px solid #dee2e6;
+  }
+  
+  #messages-container {
+    scroll-behavior: smooth;
+  }
+  
+  .avatar-img {
+    flex-shrink: 0;
+  }
+</style>

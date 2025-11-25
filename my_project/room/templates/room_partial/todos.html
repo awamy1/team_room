@@ -1,0 +1,111 @@
+
+<div class="tab-pane fade" id="room-pills-2" role="tabpanel"
+  aria-labelledby="room-tab-2">
+
+  <div
+    class="card row d-flex justify-content-center align-items-center shadow-2-strong m-2">
+    <div class="card">
+      <div class="card-body p-3">
+
+        <!-- Add todo -->
+        {% if request.user == room.admin %}
+        <form id="add-todo-form"
+          class="d-flex justify-content-center align-items-center mb-4">
+          {% csrf_token %}
+          <div data-mdb-input-init class="form-outline flex-fill">
+            <input id="title" type="text" name="title" class="form-control" />
+            <label class="form-label">New task...</label>
+          </div>
+          <a onclick="addtodo()" id="submit-todo-form"
+            class="btn btn-info ms-2"> Add </a>
+        </form>
+        {% endif %}
+
+        <!-- Tabs -->
+        <ul class="nav nav-tabs mb-4 pb-2" id="ex1" role="tablist">
+          <li class="nav-item">
+            <a class="nav-link active" id="ex1-tab-1" data-mdb-tab-init
+              href="#ex1-tabs-1" role="tab">All</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" id="ex1-tab-2" data-mdb-tab-init
+              href="#ex1-tabs-2" role="tab">Active</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" id="ex1-tab-3" data-mdb-tab-init
+              href="#ex1-tabs-3" role="tab">Completed</a>
+          </li>
+        </ul>
+
+        <!-- Tabs content -->
+        <div class="tab-content">
+
+          <!-- ALL -->
+          <div class="tab-pane fade show active" id="ex1-tabs-1">
+            <ul id="todos" class="list-group mb-0">
+              {% for todo in todos %}
+              <li id="todo-{{ todo.id }}-all"
+                class="list-group-item d-flex align-items-center border-0 mb-2 rounded"
+                style="background-color: #f4f6f7;">
+
+                <input onchange="toggletodostatus({{ todo.id }})"
+                  class="form-check-input me-2" type="checkbox"
+                  {% if todo.is_complete %}checked{% endif %} />
+
+                <span id="todo-title-{{ todo.id }}-all"
+                  style="{% if todo.is_complete %}text-decoration:line-through{% endif %}">
+                  {{ todo.title }}
+                </span>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <!-- ACTIVE -->
+          <div class="tab-pane fade" id="ex1-tabs-2">
+            <ul id="activetodos" class="list-group mb-0">
+              {% for todo in todos %}
+              {% if not todo.is_complete %}
+              <li id="todo-{{ todo.id }}-active"
+                class="list-group-item d-flex align-items-center border-0 mb-2 rounded"
+                style="background-color: #f4f6f7;">
+
+                <input onchange="toggletodostatus({{ todo.id }})"
+                  class="form-check-input me-2" type="checkbox" />
+
+                <span id="todo-title-{{ todo.id }}-active">
+                  {{ todo.title }}
+                </span>
+              </li>
+              {% endif %}
+              {% endfor %}
+            </ul>
+          </div>
+
+          <!-- COMPLETED -->
+          <div class="tab-pane fade" id="ex1-tabs-3">
+            <ul id="completedtodos" class="list-group mb-0">
+              {% for todo in todos %}
+              {% if todo.is_complete %}
+              <li id="todo-{{ todo.id }}-completed"
+                class="list-group-item d-flex align-items-center border-0 mb-2 rounded"
+                style="background-color: #f4f6f7;">
+
+                <input onchange="toggletodostatus({{ todo.id }})"
+                  class="form-check-input me-2" type="checkbox" checked />
+
+                <span id="todo-title-{{ todo.id }}-completed"
+                  style="text-decoration:line-through">
+                  {{ todo.title }}
+                </span>
+              </li>
+              {% endif %}
+              {% endfor %}
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

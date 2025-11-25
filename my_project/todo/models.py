@@ -1,0 +1,11 @@
+from django.db import models
+from room.models import Room
+# Create your models here.
+
+
+class Todo(models.Model):
+    title = models.CharField(max_length=300)
+    is_complete = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    room = models.ForeignKey(Room, on_delete=models.CASCADE)
+
