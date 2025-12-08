@@ -54,53 +54,53 @@ This project highlights strong backend architecture, clean code separation, and 
 ## 📂 Project Structure
 
 my_project/
-│── accounts/
-│ ├── templates/accounts/
-│ │ ├── auth_partials/
-│ │ │ ├── login.html
-│ │ │ ├── register.html
-│ │ │ ├── auth.html
-│ │ │ └── profile.html
-│ ├── admin.py
-│ ├── apps.py
-│ ├── models.py
-│ ├── urls.py
-│ └── views.py
+├── accounts/
+│   ├── templates/accounts/
+│   │   └── auth_partials/
+│   │       ├── login.html
+│   │       ├── register.html
+│   │       ├── auth.html
+│       │   └── profile.html
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py
+│   ├── urls.py
+│   └── views.py
 │
-│── chat/
-│ ├── consumers.py
-│ ├── routing.py
-│ ├── models.py
-│ ├── urls.py
-│ └── views.py
+├── chat/
+│   ├── consumers.py
+│   ├── routing.py
+│   ├── models.py
+│   ├── urls.py
+│   └── views.py
 │
-│── room/
-│ ├── templates/room/
-│ │ ├── room.html
-│ │ ├── members.html
-│ │ └── room_partial/
-│ ├── models.py
-│ ├── views.py
-│ └── urls.py
+├── room/
+│   ├── templates/room/
+│   │   ├── room.html
+│   │   ├── members.html
+│   │   └── room_partial/
+│   ├── models.py
+│   ├── views.py
+│   └── urls.py
 │
-│── todo/
-│ ├── templates/todos/
-│ │ ├── create/
-│ │ │ ├── create_todo.html
-│ │ │ └── create_todo.js
-│ │ ├── todo/
-│ │ │ ├── todo.html
-│ │ │ └── todo.js
-│ ├── models.py
-│ ├── views.py
-│ └── urls.py
+├── todo/
+│   ├── templates/todos/
+│   │   ├── create/
+│   │   │   ├── create_todo.html
+│   │   │   └── create_todo.js
+│   │   └── todo/
+│   │       ├── todo.html
+│   │       └── todo.js
+│   ├── models.py
+│   ├── views.py
+│   └── urls.py
 │
-│── static/
-│── media/
-│── db.sqlite3
-│── manage.py
-│── requirements.txt
-│── README.md
+├── static/
+├── media/
+├── db.sqlite3
+├── manage.py
+├── requirements.txt
+└── README.md
 
 ---
 
