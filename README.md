@@ -5,6 +5,8 @@ A collaborative Django web application that allows teams to create rooms, manage
 This project highlights strong backend architecture, clean code separation, and solid understanding of asynchronous programming in Django.
 
 ---
+🎥 Demo Video
+- **YouTube Showcase:** https://youtu.be/vbnt_2d2I6o  
 
 ## 📸 Screenshots
 
@@ -53,14 +55,15 @@ This project highlights strong backend architecture, clean code separation, and 
 
 ## 📂 Project Structure
 
+```bash
 my_project/
 ├── accounts/
 │   ├── templates/accounts/
 │   │   └── auth_partials/
 │   │       ├── login.html
 │   │       ├── register.html
-│   │       ├── auth.html
-│       │   └── profile.html
+│   │   ├── auth.html
+│   │   └── profile.html
 │   ├── admin.py
 │   ├── apps.py
 │   ├── models.py
@@ -75,32 +78,33 @@ my_project/
 │   └── views.py
 │
 ├── room/
-│   ├── templates/room/
-│   │   ├── room.html
-│   │   ├── members.html
-│   │   └── room_partial/
+│   ├── templates/room_partial/
+│   │       ├── room.html
+│   │       ├── members.html
+│   │   └── room.html
 │   ├── models.py
 │   ├── views.py
 │   └── urls.py
 │
 ├── todo/
-│   ├── templates/todos/
-│   │   ├── create/
-│   │   │   ├── create_todo.html
-│   │   │   └── create_todo.js
-│   │   └── todo/
-│   │       ├── todo.html
-│   │       └── todo.js
+│   ├── templates/todos_partials/
+│   │         ├── create/
+│   │         │   ├── create_todo.html
+│   │         │   └── create_todo.js
+│   │         └── todo/
+│   │             ├── todo.html
+│   │             └── todo.js
 │   ├── models.py
 │   ├── views.py
 │   └── urls.py
 │
 ├── static/
-├── media/
-├── db.sqlite3
 ├── manage.py
 ├── requirements.txt
 └── README.md
+```
+
+
 
 ---
 
@@ -159,15 +163,13 @@ Clean modularized codebase
 Includes both synchronous & asynchronous Django experience
 
 Professional real-world style project
+```
 
+## 📧 Contact
 
+If you'd discuss related topic, collaborate, or work offer:
 
-📧 Contact
+- **LinkedIn:** [Abdulrahman El-Awamy](https://www.linkedin.com/in/abdulrahman-el-awamy-05a03b234/)
+- **Email:** [abdelrhmanfathy28@gmail.com](mailto:abdelrhmanfathy28@gmail.com)
+- **GitHub:** [awamy1](https://github.com/awamy1)
 
-If you'd like to discuss the project, collaborate, or review the code:
-
-LinkedIn: https://www.linkedin.com/in/abdulrahman-el-awamy-05a03b234
-
-Email: abdelrhmanfathy28@gmail.com
-
-GitHub: https://github.com/awamy1
