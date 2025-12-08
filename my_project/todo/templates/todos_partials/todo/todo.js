@@ -25,7 +25,6 @@ function toggletodostatus(todo_id){
         const completedList = document.getElementById("completedtodos");
 
 
-        /* 🔥 تحديث تبويب All */
         if (done){
             titleAll.style.textDecoration = "line-through";
             itemAll.querySelector("input").checked = true;
@@ -35,9 +34,7 @@ function toggletodostatus(todo_id){
         }
 
 
-        /* 🔥 نقل بين Active ↔ Completed */
         if (done){
-            // من Active → Completed
             if (itemActive) itemActive.remove();
 
             if (!itemCompleted){
@@ -48,7 +45,7 @@ function toggletodostatus(todo_id){
             }
 
         } else {
-            // من Completed → Active
+           
             if (itemCompleted) itemCompleted.remove();
 
             if (!itemActive){
