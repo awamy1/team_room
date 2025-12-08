@@ -1,93 +1,99 @@
-Team Room – Django Web Application
+# Team Room – Django Web Application
 
 A collaborative Django web application that allows teams to create rooms, manage shared todos, and communicate through a real-time chat system powered by WebSockets via Django Channels.
 
 This project highlights strong backend architecture, clean code separation, and solid understanding of asynchronous programming in Django.
 
-📸 Screenshots
-![Login](my_project/screenshots/llogin.png)
-![Register](my_project/screenshots/register.png)
-![Logout](my_project/screenshots/logout.png)
-![Profille](my_project/screenshots/profile.png)
-![Home](my_project/screenshots/home.png)
-![Member](my_project/screenshots/member.png)
-![Todo](my_project/screenshots/todos.png)	
-![Chat](my_project/screenshots/chat.png)	
+---
 
-🚀 Main Features
+## 📸 Screenshots
 
-🔐 Fully functional Authentication System
-Login / Register / Profile
+![Login](my_project/screenshots/llogin.png)  
+![Register](my_project/screenshots/register.png)  
+![Logout](my_project/screenshots/logout.png)  
+![Profile](my_project/screenshots/profile.png)  
+![Home](my_project/screenshots/home.png)  
+![Member](my_project/screenshots/members.png)  
+![Todo](my_project/screenshots/todos.png)  
+![Chat](my_project/screenshots/chat.png)  
 
-🏠 Rooms System
-Create and join rooms, view members, manage navigation
+---
 
-✔️ Room-based Todo Management
-CRUD operations + clean modular templates
+## 🚀 Main Features
 
-💬 Real-time Chat using WebSockets
-Powered by Django Channels + asynchronous consumers
+- 🔐 **Fully functional Authentication System**  
+  Login / Register / Profile
 
-🎨 Clean Template Structure
-Component-based templates & HTML partials
+- 🏠 **Rooms System**  
+  Create and join rooms, view members, manage navigation
 
-🧱 Scalable Project Structure
-Separated apps → accounts, todo, room, chat
+- ✔️ **Room-based Todo Management**  
+  CRUD operations + clean modular templates
 
-🧰 Tech Stack
+- 💬 **Real-time Chat using WebSockets**  
+  Powered by Django Channels + asynchronous consumers
 
-Backend: Django, Django Channels
+- 🎨 **Clean Template Structure**  
+  Component-based templates & HTML partials
 
-Realtime Tech: WebSockets, Daphne
+- 🧱 **Scalable Project Structure**  
+  Separated apps → `accounts`, `todo`, `room`, `chat`
 
-Frontend: HTML / CSS / Vanilla JS
+---
 
-Database: SQLite
+## 🧰 Tech Stack
 
-Environment: Python 3.x, Virtualenv
+- **Backend:** Django, Django Channels  
+- **Realtime Tech:** WebSockets, Daphne  
+- **Frontend:** HTML / CSS / Vanilla JS  
+- **Database:** SQLite  
+- **Environment:** Python 3.x, Virtualenv
 
-📂 Project Structure
+---
+
+## 📂 Project Structure
+
 my_project/
 │── accounts/
-│   ├── templates/accounts/
-│   │   ├── auth_partials/
-│   │   │   ├── login.html
-│   │   │   ├── register.html
-│   │   │   ├── auth.html
-│   │   │   └── profile.html
-│   ├── admin.py
-│   ├── apps.py
-│   ├── models.py
-│   ├── urls.py
-│   └── views.py
+│ ├── templates/accounts/
+│ │ ├── auth_partials/
+│ │ │ ├── login.html
+│ │ │ ├── register.html
+│ │ │ ├── auth.html
+│ │ │ └── profile.html
+│ ├── admin.py
+│ ├── apps.py
+│ ├── models.py
+│ ├── urls.py
+│ └── views.py
 │
 │── chat/
-│   ├── consumers.py
-│   ├── routing.py
-│   ├── models.py
-│   ├── urls.py
-│   └── views.py
+│ ├── consumers.py
+│ ├── routing.py
+│ ├── models.py
+│ ├── urls.py
+│ └── views.py
 │
 │── room/
-│   ├── templates/room/
-│   │   ├── room.html
-│   │   ├── members.html
-│   │   └── room_partial/
-│   ├── models.py
-│   ├── views.py
-│   └── urls.py
+│ ├── templates/room/
+│ │ ├── room.html
+│ │ ├── members.html
+│ │ └── room_partial/
+│ ├── models.py
+│ ├── views.py
+│ └── urls.py
 │
 │── todo/
-│   ├── templates/todos/
-│   │   ├── create/
-│   │   │   ├── create_todo.html
-│   │   │   └── create_todo.js
-│   │   ├── todo/
-│   │   │   ├── todo.html
-│   │   │   └── todo.js
-│   ├── models.py
-│   ├── views.py
-│   └── urls.py
+│ ├── templates/todos/
+│ │ ├── create/
+│ │ │ ├── create_todo.html
+│ │ │ └── create_todo.js
+│ │ ├── todo/
+│ │ │ ├── todo.html
+│ │ │ └── todo.js
+│ ├── models.py
+│ ├── views.py
+│ └── urls.py
 │
 │── static/
 │── media/
@@ -96,11 +102,13 @@ my_project/
 │── requirements.txt
 │── README.md
 
+---
 
-📥 Installation & Setup (FULL COMMANDS BLOCK)
+## 📥 Installation & Setup
 
-Copy–Paste and run from start to finish.
+Copy–Paste and run from start to finish:
 
+```bash
 # 1) Clone the project
 git clone https://github.com/awamy1/team_room.git
 cd team_room
@@ -125,7 +133,6 @@ python manage.py collectstatic --noinput
 daphne -p 8000 my_project.asgi:application
 
 
-
 ▶️ Usage
 
 Create an account
@@ -137,8 +144,6 @@ Add todos to the room
 Chat instantly with members using WebSockets
 
 Manage tasks collaboratively
-
-🎥 Demo Video
 
 
 📌 Why This Project Is Strong for Your CV
@@ -155,9 +160,14 @@ Includes both synchronous & asynchronous Django experience
 
 Professional real-world style project
 
-## 📧 Contact  
+
+
+📧 Contact
+
 If you'd like to discuss the project, collaborate, or review the code:
 
-- **LinkedIn:** [https://www.linkedin.com/in/abdulrahman-el-awamy-05a03b234]  
-- **Email:** [abdelrhmanfathy28@gmail.com]  
-- **GitHub:** [https://github.com/awamy1]
+LinkedIn: https://www.linkedin.com/in/abdulrahman-el-awamy-05a03b234
+
+Email: abdelrhmanfathy28@gmail.com
+
+GitHub: https://github.com/awamy1
