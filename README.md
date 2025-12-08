@@ -5,15 +5,14 @@ A collaborative Django web application that allows teams to create rooms, manage
 This project highlights strong backend architecture, clean code separation, and solid understanding of asynchronous programming in Django.
 
 📸 Screenshots
-Login
-Rigister
-Logout
-Profile
-Home			
-Room
-Members
-Todos	
-Chat	
+![Login](screenshots/login.png)
+![Register](screenshots/register.png)
+![Logout](screenshots/logout.png)
+![Profille](screenshots/profile.png)
+![Home](screenshots/home.png)
+![Member](screenshots/member.png)
+![Todo](screenshots/todos.png)	
+![Chat](screenshots/chat.png)	
 
 🚀 Main Features
 
@@ -47,6 +46,55 @@ Database: SQLite
 
 Environment: Python 3.x, Virtualenv
 
+📂 Project Structure
+my_project/
+│── accounts/
+│   ├── templates/accounts/
+│   │   ├── auth_partials/
+│   │   │   ├── login.html
+│   │   │   ├── register.html
+│   │   │   ├── auth.html
+│   │   │   └── profile.html
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py
+│   ├── urls.py
+│   └── views.py
+│
+│── chat/
+│   ├── consumers.py
+│   ├── routing.py
+│   ├── models.py
+│   ├── urls.py
+│   └── views.py
+│
+│── room/
+│   ├── templates/room/
+│   │   ├── room.html
+│   │   ├── members.html
+│   │   └── room_partial/
+│   ├── models.py
+│   ├── views.py
+│   └── urls.py
+│
+│── todo/
+│   ├── templates/todos/
+│   │   ├── create/
+│   │   │   ├── create_todo.html
+│   │   │   └── create_todo.js
+│   │   ├── todo/
+│   │   │   ├── todo.html
+│   │   │   └── todo.js
+│   ├── models.py
+│   ├── views.py
+│   └── urls.py
+│
+│── static/
+│── media/
+│── db.sqlite3
+│── manage.py
+│── requirements.txt
+│── README.md
 
 
 📥 Installation & Setup (FULL COMMANDS BLOCK)
