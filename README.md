@@ -5,7 +5,7 @@ A collaborative Django web application that allows teams to create rooms, manage
 This project highlights strong backend architecture, clean code separation, and solid understanding of asynchronous programming in Django.
 
 📸 Screenshots
-![Login](screenshots/login.png)
+![Login](my_project/screenshots/login.png)
 ![Register](screenshots/register.png)
 ![Logout](screenshots/logout.png)
 ![Profille](screenshots/profile.png)
